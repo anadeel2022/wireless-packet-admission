@@ -1,0 +1,5 @@
+scenario,horizon,block_length,exact_block_lower_bound,exact_full_policy_expectation,bound_to_exact_ratio,monte_carlo_mean,monte_carlo_seed_se,mc_minus_exact_z,gate_vectors,scope
+load_0.03,120,12,4.51435438884261,4.94432954739569,0.9130367111594412,4.846,0.09624732488514964,-1.0216340819137077,9,"exact restricted DP for <=2 devices, deadline<=3, blocks<=12"
+load_0.35,120,12,16.710898483289544,48.777201369420034,0.34259650029380595,48.269,0.594984575972895,-0.8541420903038452,9,"exact restricted DP for <=2 devices, deadline<=3, blocks<=12"
+load_0.70,120,12,11.281825456021851,80.56483575938454,0.14003411475592434,80.028,0.8095051046871258,-0.6631653787927844,9,"exact restricted DP for <=2 devices, deadline<=3, blocks<=12"
+heterogeneous,120,12,22.70596612158511,45.784089880179245,0.4959357318450253,46.145,0.5587487585446389,0.645925586950409,9,"exact restricted DP for <=2 devices, deadline<=3, blocks<=12"

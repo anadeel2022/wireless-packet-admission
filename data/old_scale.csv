@@ -1,0 +1,9 @@
+devices,method,offered,admitted,deliveries,failed_admitted
+2,"Confidence-bound, frozen training",11707,7385,7328,57
+2,Matched-budget plug-in MLE,11707,10758,9586,1172
+3,"Confidence-bound, frozen training",18339,4660,4586,74
+3,Matched-budget plug-in MLE,18339,16049,14018,2031
+4,"Confidence-bound, frozen training",25263,5037,4922,115
+4,Matched-budget plug-in MLE,25263,20629,17776,2853
+6,"Confidence-bound, frozen training",40702,5361,5325,36
+6,Matched-budget plug-in MLE,40702,26954,22425,4529

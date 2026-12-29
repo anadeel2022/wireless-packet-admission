@@ -1,0 +1,137 @@
+{
+  "seed_start_main": 348101,
+  "main_seeds": 1000,
+  "sensitivity_seeds": 300,
+  "main_methods": [
+    "Confidence-bound, frozen training",
+    "Matched-budget plug-in MLE",
+    "Known-channel L-LDF implementation",
+    "Known-channel RAC LP policy rollout"
+  ],
+  "comparison_note": "Only the first two methods have matched training resources. L-LDF and RAC are known-channel contextual references.",
+  "main_scenarios": [
+    {
+      "name": "load_0.03",
+      "config": {
+        "probabilities": [
+          0.9,
+          0.83
+        ],
+        "slots": 130,
+        "capacity": 1,
+        "arrival_probability": 0.03,
+        "deadline": 3,
+        "epsilon": 0.3,
+        "delta": 0.05,
+        "training_slots": 6,
+        "production_training_slots": 10,
+        "margin": 0.1,
+        "device_deadlines": [],
+        "device_epsilons": [],
+        "arrival_rates": [],
+        "training_budget": 16,
+        "single_radio": true,
+        "admission_order": "rotate",
+        "arrival_mode": "bernoulli",
+        "burst_switch_probability": 0.05,
+        "channel_mode": "stationary",
+        "shift_fraction": 0.5,
+        "drop_size": 0.2
+      }
+    },
+    {
+      "name": "load_0.35",
+      "config": {
+        "probabilities": [
+          0.9,
+          0.83
+        ],
+        "slots": 130,
+        "capacity": 1,
+        "arrival_probability": 0.35,
+        "deadline": 3,
+        "epsilon": 0.3,
+        "delta": 0.05,
+        "training_slots": 6,
+        "production_training_slots": 10,
+        "margin": 0.1,
+        "device_deadlines": [],
+        "device_epsilons": [],
+        "arrival_rates": [],
+        "training_budget": 16,
+        "single_radio": true,
+        "admission_order": "rotate",
+        "arrival_mode": "bernoulli",
+        "burst_switch_probability": 0.05,
+        "channel_mode": "stationary",
+        "shift_fraction": 0.5,
+        "drop_size": 0.2
+      }
+    },
+    {
+      "name": "load_0.70",
+      "config": {
+        "probabilities": [
+          0.9,
+          0.83
+        ],
+        "slots": 130,
+        "capacity": 1,
+        "arrival_probability": 0.7,
+        "deadline": 3,
+        "epsilon": 0.3,
+        "delta": 0.05,
+        "training_slots": 6,
+        "production_training_slots": 10,
+        "margin": 0.1,
+        "device_deadlines": [],
+        "device_epsilons": [],
+        "arrival_rates": [],
+        "training_budget": 16,
+        "single_radio": true,
+        "admission_order": "rotate",
+        "arrival_mode": "bernoulli",
+        "burst_switch_probability": 0.05,
+        "channel_mode": "stationary",
+        "shift_fraction": 0.5,
+        "drop_size": 0.2
+      }
+    },
+    {
+      "name": "heterogeneous",
+      "config": {
+        "probabilities": [
+          0.92,
+          0.78
+        ],
+        "slots": 130,
+        "capacity": 1,
+        "arrival_probability": 0.35,
+        "deadline": 5,
+        "epsilon": 0.1,
+        "delta": 0.05,
+        "training_slots": 6,
+        "production_training_slots": 10,
+        "margin": 0.1,
+        "device_deadlines": [
+          2,
+          3
+        ],
+        "device_epsilons": [
+          0.55,
+          0.35
+        ],
+        "arrival_rates": [],
+        "training_budget": 16,
+        "single_radio": true,
+        "admission_order": "rotate",
+        "arrival_mode": "bernoulli",
+        "burst_switch_probability": 0.05,
+        "channel_mode": "stationary",
+        "shift_fraction": 0.5,
+        "drop_size": 0.2
+      }
+    }
+  ],
+  "main_rows": 16000
+}

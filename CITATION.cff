@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying manuscript and identify the Git commit used in your analysis."
+title: "Training Allocation and Timely Service for Reliability-Constrained Wireless Packet Admission"
+type: software
+authors:
+  - family-names: Iqbal
+    given-names: Adeel
+  - family-names: Yu
+    given-names: Heejung
+  - family-names: Kim
+    given-names: Sung Won
+repository-code: "https://github.com/anadeel2022/wireless-packet-admission"
