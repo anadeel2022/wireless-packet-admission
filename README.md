@@ -4,6 +4,10 @@ Adeel Iqbal, Heejung Yu and Sung Won Kim
 
 This repository accompanies the manuscript on allocating radio time between link training and deadline-constrained service. It contains the finite-state solver, packet simulations, industrial trace aggregates, mobility study, run-level results and plotting scripts.
 
+## Scalability and reservation audit
+
+The [scalability extension](scalability/README.md) includes [78 exact service comparisons](scalability/exact_results.csv), [joint allocation searches](scalability/joint_checked.csv), [large-network simulations](scalability/scale_results.csv), [the packet audit](scalability/audit.csv) and [the figure](scalability/Scalability.pdf). Follow its separate Linux or WSL workflow. The largest exact service, joint allocation and simulated networks have six, four and 256 devices, respectively.
+
 ## Verify the supplied results
 
 Download the repository as a ZIP and extract it, or clone it. From the repository root, run `python verify_package.py` before regenerating files. This uses only the Python standard library. Run experiments in a separate copy because they overwrite output files.
@@ -92,7 +96,7 @@ The matched EDF simulation generates the count of training-period arrivals direc
 
 ## Reading the data
 
-In aggregate.csv, service is delivered/offered, postService is delivered/post-training arrivals, admission is admitted/offered, exhaustion is failed/admitted and unsafeShare is unsafe/admitted. A commitment is unsafe if its analytical risk exceeds the target, irrespective of the outcome. Fields anyClosed, allClosed, anyUnsafe and missCoverage are counts of seeds. nClosed counts closed link records and m is the sum of device counts in the aggregate. For a change, pre and post risk counts refer only to packets whose full deadline window falls on one side of the change. Initial risks in the per-device export are evaluated under training probabilities. For post-change risks use drift.csv. The shortfall field is zero by the admission and exhaustion assertions. The independent all-NACK audit is in checks.json.
+In aggregate.csv, service is delivered/offered, postService is delivered/post-training arrivals, admission is admitted/offered, exhaustion is failed/admitted and unsafeShare is unsafe/admitted. A commitment is unsafe if its analytical risk exceeds the target, irrespective of the outcome. Fields anyClosed, allClosed, anyUnsafe and missCoverage are counts of seeds. nClosed counts closed link records and m is the sum of device counts in the aggregate. For a change, pre and post risk counts refer only to packets whose full deadline window falls on one side of the change. Initial risks in the per-device export are evaluated under training probabilities. For post-change risks use drift.csv. The legacy shortfall field is a constant placeholder. See scalability/audit.py for a separate packet ledger covering all eight fixed-link CP settings. The independent all-NACK audit is in checks.json.
 
 The controller names balanced, access05, free05, equal01, free01 and access01 denote the six rows of Table I, in that order. The controller can select a larger commitment than the minimum. For two-device exact calculations K is integrated over independent binomial records. The optimal column in design_frontier.csv assumes the fixed reference and all permitted actions. The EDF column evaluates the same selected counts with greedy service. In robust.csv, nominal averages the endpoint planning values, achieved evaluates their maximizing policy at the true profile, coveredLower weights the planned values only on simultaneous coverage and envelope uses full information for the same CP floors. In control_decomposition.csv, the residual equals the simulation mean minus the conditional service expectations reweighted by empirical floor frequencies. The corresponding standard error is computed on independent seed residuals.
 
