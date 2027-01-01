@@ -4,6 +4,19 @@ Adeel Iqbal, Heejung Yu and Sung Won Kim
 
 This repository accompanies the manuscript on allocating radio time between link training and deadline-constrained service. It contains the finite-state solver, packet simulations, industrial trace aggregates, mobility study, run-level results and plotting scripts.
 
+## Reproducing the supplementary benchmark
+
+The [130-slot benchmark](benchmark/README.md) includes the four-policy comparison, sensitivity sweeps, per-device reliability audit and exact block calculations in supplementary Section 9. Its [six figures](paper/figures/benchmark) use a separate folder because the 512-slot reference experiment uses EDF and different training budgets. The [packet ledger](benchmark/data/ledger.csv) and [weak-link results](benchmark/data/weak_summary.csv) report reservation checks and observed packet failures separately.
+
+After installing the dependencies, run `python benchmark/validate_tables.py` from the repository root to check the saved results. To regenerate the 19 statistical figures from the distributed data, run the following commands in a working copy.
+
+```sh
+python reproduce.py figures
+python mobility/figure.py
+python scalability/plot.py
+python benchmark/plot_benchmark.py
+```
+
 ## Scalability and reservation audit
 
 The [scalability extension](scalability/README.md) includes [78 exact service comparisons](scalability/exact_results.csv), [joint allocation searches](scalability/joint_checked.csv), [large-network simulations](scalability/scale_results.csv), [the packet audit](scalability/audit.csv) and [the figure](scalability/Scalability.pdf). Follow its separate Linux or WSL workflow. The largest exact service, joint allocation and simulated networks have six, four and 256 devices, respectively.
@@ -126,4 +139,4 @@ After installing requirements.txt, run these two commands from this directory se
 
 The first regenerates contacts.csv.gz, means.csv and paired.csv in mobility. The second verifies accounting, paired traffic, known-probability safety and shared initial deliveries, then builds Mobility_Contact.pdf. The simulator also checks every remaining deadline after each attempt and requires empty queues at all zone boundaries. See the supplementary contact section for assumptions. Case pass denotes strong variation, mild denotes mild variation and flat denotes constant probabilities. A 48 m passage in 10 ms slots gives speed 4800/slots in m/s. Zone index is the integer slot index divided by one third of the contact length, rounded down. No physical measurements enter this experiment.
 
-Each seed 0 through 999 is combined with 41719 and the contact length. Profiles reuse the same arrays. Each row is one policy on one contact. The 66000 rows represent 12000 scenario contacts with paired policies, including Front only for 960 and 1920 slots. Service counts all non-probe slots, openSlots counts those with any qualified link. Attempts count actual transmissions. TrainingLoss, closed and capacity partition rejected packets. Unsafe counts accepted packets whose conditional risk exceeds the target, failed counts realized failures. Inbound, center and outbound count timely deliveries by zone. Timely is the mean per-contact delivery percentage. UnsafePct and failedPct are pooled percentages of admissions. Paired.csv gives Refresh minus comparator, in percentage points, with pointwise 95% paired t intervals.
+Each seed 0 through 999 is combined with 41719 and the contact length. Profiles reuse the same arrays. Each row is one policy on one contact. The 66000 rows represent 12000 scenario contacts with paired policies, including Front only for 960 and 1920 slots. Service counts all non-probe slots, openSlots counts those with any qualified link. Attempts count actual transmissions. TrainingLoss, closed and capacity partition rejected packets. Unsafe counts accepted packets whose conditional risk exceeds the target, failed counts realized failures. Inbound, center and outbound count timely deliveries by zone. Timely is the mean per-contact delivery percentage. UnsafePct and failedPct are pooled percentages of admissions. Paired.csv gives Refresh minus comparator, in deliveries per 100 arrivals, with pointwise 95% paired t intervals.

@@ -1,0 +1,9 @@
+{
+  "multisets": 1001,
+  "feasible": 81,
+  "batches": 31752,
+  "outcomes": 63440,
+  "drains": 31752,
+  "gatePairs": 2160,
+  "controlChecks": 112
+}

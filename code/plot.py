@@ -60,7 +60,7 @@ def read(s):
 
 
 def styles():
-    return [('CP', 'Exact binomial', blue, '-'), ('CS', 'Mixture', orange, '--'), ('MLE', 'Plug-in', purple, '-.'), ('True', 'Known link', teal, ':')]
+    return [('CP', 'CP', blue, '-'), ('CS', 'CS', orange, '--'), ('MLE', 'MLE', purple, '-.'), ('True', 'Known', teal, ':')]
 
 
 def frontier():
@@ -111,7 +111,7 @@ def main():
                     else:
                         a.text(j, b/2, f'{b:.1f}', fontsize=8.5, color='white', fontweight='semibold', ha='center', va='center')
             bottom += val
-        a.set(ylim=(0, 100), xticks=xx, xticklabels=['Mixture', 'Exact', 'Plug-in', 'Known'], yticks=[0, 25, 50, 75, 100])
+        a.set(ylim=(0, 100), xticks=xx, xticklabels=['CS', 'CP', 'MLE', 'Known'], yticks=[0, 25, 50, 75, 100])
     save(fig, ax, 'Main_Comparison', 5, [Patch(color=c, label=l) for k, l, c in categories])
 
 
@@ -123,12 +123,14 @@ def failures():
         x = y[y.method == m].set_index('scenario').loc[['sparse', 'main', 'heavy', 'strict']]
         v = x.exhaustion.to_numpy()*100
         err = np.vstack([v - x.exhaustionLo*100, x.exhaustionHi*100 - v])
-        a.errorbar(v, np.arange(4)[::-1] + (.21 - .14*j), xerr=err, fmt=['o', 's', '^', 'D'][j], capsize=2, mec=c, mfc='white' if j in [1, 3] else c, ms=3.8, lw=1.2, c=c, label=['Exact', 'Mixture', 'Plug-in', 'Known'][j])
-    a.set(xlabel='Failed among admitted (%)', yticks=np.arange(4)[::-1], yticklabels=labels, xlim=(-.05, 2.8), ylim=(-.45, 3.45))
+        a.errorbar(v, np.arange(4)[::-1] + (.21 - .14*j), xerr=err, fmt=['o', 's', '^', 'D'][j], capsize=2, mec=c, mfc='white' if j in [1, 3] else c, ms=3.8, lw=1.2, c=c, label=['CP', 'CS', 'MLE', 'Known'][j])
+    for k,t in enumerate([1,5,5,5]):
+        a.plot([t,t],[k-.32,k+.32],ls='--',color=slate,lw=1.4,label='Target' if k==0 else None)
+    a.set(xlabel='Failed among admitted (%)', yticks=np.arange(4)[::-1], yticklabels=labels, xlim=(-.08, 5.28), ylim=(-.45, 3.45))
     a.grid(axis='x', color='#DDE4EA', lw=.6)
     a.set_axisbelow(True)
     fig.subplots_adjust(left=.25, right=.985, top=.975, bottom=.337)
-    fig.legend(frameon=False, ncol=2, loc='lower center', handlelength=1.4, columnspacing=2.3, borderaxespad=.1)
+    fig.legend(frameon=False, ncol=3, loc='lower center', handlelength=1.3, columnspacing=1.25, borderaxespad=.1)
     fig.savefig(FIG/'Empirical_Reliability.pdf', bbox_inches='tight', pad_inches=.035)
     plt.close(fig)
 
@@ -177,9 +179,9 @@ def sample():
 
 def network():
     y = read('allocation_devices')
-    fig, ax = pair('Qualification (%)', ['(a) Exact qualification', '(b) Timely delivery by device'], share=False)
+    fig, ax = pair('Qualification (%)', ['(a) Qualification probability', '(b) Timely delivery by device'], share=False)
     for a, key in zip(ax, ['exactOpen', 'service']):
-        for m,l,c,ls,mk in [('individual','Access quotas',blue,'-','o'),('gap','Inverse gap squared',teal,'-.','^'),('matched','Balanced',orange,'--','s')]:
+        for m,l,c,ls,mk in [('individual','Qualification quotas',blue,'-','o'),('gap','Inverse gap squared',teal,'-.','^'),('matched','Balanced',orange,'--','s')]:
             x = y[(y.profile=='reference')&(y.design==m)&(y.gate=='CP')].sort_values('p')
             a.plot(x.p,100*x[key],marker=mk,ls=ls,c=c,label=l,ms=4)
         a.set(xticks=[.80,.84,.88,.92,.95],xlabel='Link success probability')
@@ -191,15 +193,15 @@ def network():
 
 def comparison():
     y=read('random_pairs')
-    fig,ax=pair('Difference (pp)', ['(a) All generated traffic','(b) Lowest reference probability'],sz=(7.03,2.62),share=False)
+    fig,ax=pair('Gain per 100 arrivals', ['(a) All generated traffic','(b) Lowest reference probability'],sz=(7.03,2.62),share=False)
     for a,key in zip(ax,['full','last']):
-        for m,l,c,mk,dx in [('matched','Access minus balanced',blue,'o',-.085),('gap','Access minus inverse gap squared',teal,'s',.085)]:
+        for m,l,c,mk,dx in [('matched','Quotas minus balanced',blue,'o',-.085),('gap','Quotas minus inverse gap squared',teal,'s',.085)]:
             x=y[y.other==m].sort_values('m')
             err=np.array([x[key]-x[key+'Lo'],x[key+'Hi']-x[key]])*100
             a.errorbar(np.arange(4)+dx,100*x[key],yerr=err,fmt=mk,color=c,capsize=3,lw=1.4,ms=4.5,label=l)
         a.set(xlim=(-.45,3.45),xticks=range(4),xticklabels=[2,4,8,16],xlabel='Devices')
     ax[0].set(ylim=(0,2.8),yticks=[0,.5,1,1.5,2,2.5])
-    ax[1].set(ylim=(0,20.5),yticks=[0,5,10,15,20],ylabel='Difference (pp)')
+    ax[1].set(ylim=(0,20.5),yticks=[0,5,10,15,20],ylabel='Gain per 100 arrivals')
     h,l=ax[0].get_legend_handles_labels()
     fig.legend(h,l,loc='lower center',bbox_to_anchor=(.52,.0),frameon=False,ncol=2,columnspacing=1.8,handletextpad=.35,borderaxespad=.1)
     fig.savefig(FIG/'Profile_Comparison.pdf',bbox_inches='tight',pad_inches=.035)
@@ -209,7 +211,7 @@ def comparison():
 def dispatch():
     y=read('dispatch_pairs')
     z=read('dispatch_devices')
-    fig,ax=pair('Delivery minus EDF (pp)', ['(a) Mixed deadlines','(b) Device effects at load 1.40'],sz=(7.03,2.67),share=False)
+    fig,ax=pair('Change per 100 arrivals', ['(a) Mixed deadlines','(b) Device effects at load 1.40'],sz=(7.03,2.67),share=False)
     fig.subplots_adjust(left=.105,right=.99,wspace=.36)
     a,b=ax
     a.axhline(0,lw=.9,color=slate,ls=':')
@@ -225,7 +227,7 @@ def dispatch():
         delta=100*(x.delivery.to_numpy()-base)
         b.vlines(x.device+dx,0,delta,color=c,lw=1.3)
         b.plot(x.device+dx,delta,label=l,ls='none',color=c,marker=mk,ms=4)
-    b.set(xlim=(.55,8.45),xticks=range(1,9),ylim=(-1.6,1.6),yticks=[-1.5,-.75,0,.75,1.5],xlabel='Device index',ylabel='Delivery minus EDF (pp)')
+    b.set(xlim=(.55,8.45),xticks=range(1,9),ylim=(-1.6,1.6),yticks=[-1.5,-.75,0,.75,1.5],xlabel='Device index',ylabel='Change per 100 arrivals')
     save(fig,ax,'Scheduler_Comparison',2,b.get_legend_handles_labels()[0])
 
 
